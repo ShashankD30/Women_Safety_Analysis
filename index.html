@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety Analysis</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h1>Women Safety Analysis</h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard-view"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+                <li data-target="map-view"><i class="fa-solid fa-map-location-dot"></i> Live Map</li>
+                <li data-target="analyze-view"><i class="fa-solid fa-magnifying-glass-chart"></i> Analyze Post</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <header>
+                    <h2>Overview & Insights</h2>
+                    <p>Real-time AI analysis of safety reports across India.</p>
+                </header>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon safe"><i class="fa-solid fa-check-circle"></i></div>
+                        <div class="stat-details">
+                            <h3>Safe Reports</h3>
+                            <h2 id="safe-count">--</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon neutral"><i class="fa-solid fa-circle-minus"></i></div>
+                        <div class="stat-details">
+                            <h3>Neutral Reports</h3>
+                            <h2 id="neutral-count">--</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon unsafe"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="stat-details">
+                            <h3>Unsafe Reports</h3>
+                            <h2 id="unsafe-count">--</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card glass">
+                        <h3>Sentiment Distribution</h3>
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                    <div class="chart-card glass">
+                        <h3>Top High-Risk Regions</h3>
+                        <canvas id="cityUnsafeChart"></canvas>
+                    </div>
+                    <div class="chart-card glass full-width">
+                        <h3>Monthly Trend Analysis</h3>
+                        <canvas id="monthlyTrendChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map View -->
+            <section id="map-view" class="view">
+                <header>
+                    <h2>Interactive Map</h2>
+                    <p>Geospatial visualization of safety incidents.</p>
+                </header>
+                <div class="map-container glass">
+                    <div id="safetyMap"></div>
+                    <div class="map-legend">
+                        <span class="legend-item"><span class="dot safe"></span> Safe</span>
+                        <span class="legend-item"><span class="dot neutral"></span> Neutral</span>
+                        <span class="legend-item"><span class="dot unsafe"></span> Unsafe</span>
+                        <span class="legend-item"><span class="dot white" style="background-color: white;"></span> No Data</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analyze Post View -->
+            <section id="analyze-view" class="view">
+                <header>
+                    <h2>Manual Post Analysis</h2>
+                    <p>Use our AI engine to analyze social media posts instantly.</p>
+                </header>
+                <div class="analyze-container glass">
+                    <div class="input-group">
+                        <label for="post-platform">Platform source</label>
+                        <select id="post-platform">
+                            <option value="Twitter">Twitter</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="post-content">Social Media Post Text / Link content</label>
+                        <textarea id="post-content" rows="6" placeholder="Paste the post content here..."></textarea>
+                    </div>
+                    
+                    <button id="analyze-btn" class="btn primary"><i class="fa-solid fa-microchip"></i> Analyze Post</button>
+                    
+                    <div id="analysis-result" class="result-card hidden">
+                        <h3>Analysis Results</h3>
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <span class="label">Sentiment Classification:</span>
+                                <span id="res-sentiment" class="badge">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Extracted Location:</span>
+                                <strong id="res-location">--</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
